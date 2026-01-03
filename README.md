@@ -278,23 +278,30 @@ start-servers.bat
 
 ### Решение ошибки "Failed to push"
 
-Если в GitHub Desktop появляется ошибка "The repository does not seem to exist anymore":
+Если в GitHub Desktop появляется ошибка **"The repository does not seem to exist anymore"**:
 
-1. **Проверьте remote:**
-   ```powershell
-   git remote -v
-   ```
+📘 **Подробная инструкция:** См. файл `FIX-GIT-ERROR.md`
 
-2. **Если remote неправильный, удалите и добавьте заново:**
+**Краткое решение:**
+
+1. **Создайте репозиторий на GitHub** (если еще не создан):
+   - Откройте [github.com](https://github.com)
+   - Нажмите "New repository"
+   - Название: `my-portfolio`
+   - Выберите **Public**
+   - **НЕ** ставьте галочки на README, .gitignore, license
+   - Нажмите "Create repository"
+
+2. **В GitHub Desktop:**
+   - **Repository** → **Repository settings...** → **Remote**
+   - Удалите старый remote (если есть)
+   - Добавьте новый: `https://github.com/YOUR_USERNAME/my-portfolio.git`
+   - Нажмите **"Publish branch"**
+
+3. **Или через командную строку:**
    ```powershell
    git remote remove origin
    git remote add origin https://github.com/YOUR_USERNAME/my-portfolio.git
-   ```
-
-3. **Убедитесь, что репозиторий существует на GitHub** и у вас есть к нему доступ
-
-4. **Попробуйте снова:**
-   ```powershell
    git push -u origin main
    ```
 

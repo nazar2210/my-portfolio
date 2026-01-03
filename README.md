@@ -217,6 +217,87 @@ start-servers.bat
 
 **Без настройки SMTP:** Форма все равно работает - сообщения выводятся в консоль сервера для разработки.
 
+## 🚀 Деплой на Cloudflare Pages
+
+### Быстрый деплой (5 минут)
+
+1. **Создайте репозиторий на GitHub:**
+   - Откройте [github.com](https://github.com)
+   - Нажмите "New repository"
+   - Название: `my-portfolio` (или любое другое)
+   - Выберите **Public**
+   - **НЕ** ставьте галочки на README, .gitignore, license
+   - Нажмите "Create repository"
+
+2. **Настройте Git remote:**
+   ```powershell
+   # Удалите старый remote (если есть)
+   git remote remove origin
+   
+   # Добавьте новый remote (замените YOUR_USERNAME на ваш GitHub username)
+   git remote add origin https://github.com/YOUR_USERNAME/my-portfolio.git
+   ```
+
+3. **Загрузите файлы на GitHub:**
+   ```powershell
+   # Добавьте все файлы
+   git add .
+   
+   # Создайте коммит
+   git commit -m "Initial commit: Portfolio website"
+   
+   # Отправьте на GitHub
+   git branch -M main
+   git push -u origin main
+   ```
+
+4. **Деплой на Cloudflare Pages:**
+   - Откройте [dash.cloudflare.com](https://dash.cloudflare.com/)
+   - Войдите или создайте аккаунт (бесплатно)
+   - **Workers & Pages** → **Create application** → **Pages** → **Connect to Git**
+   - Авторизуйтесь через GitHub
+   - Выберите репозиторий `my-portfolio`
+   - Настройки:
+     - **Project name**: `my-portfolio`
+     - **Production branch**: `main`
+     - **Framework preset**: `None`
+     - **Build output directory**: `/`
+   - Нажмите **"Save and Deploy"**
+
+5. **Готово!** Ваш сайт будет доступен по адресу: `https://my-portfolio.pages.dev`
+
+### ⚠️ Важно: Форма контактов
+
+После деплоя форма контактов не будет работать (Cloudflare Pages - статический хостинг).
+
+**Быстрое решение:**
+- Используйте **EmailJS** или **Formspree** (см. `CLOUDFLARE-EMAIL-SETUP.md`)
+- Или настройте **Cloudflare Workers** для обработки формы
+
+Подробные инструкции в файле `CLOUDFLARE-EMAIL-SETUP.md`.
+
+### Решение ошибки "Failed to push"
+
+Если в GitHub Desktop появляется ошибка "The repository does not seem to exist anymore":
+
+1. **Проверьте remote:**
+   ```powershell
+   git remote -v
+   ```
+
+2. **Если remote неправильный, удалите и добавьте заново:**
+   ```powershell
+   git remote remove origin
+   git remote add origin https://github.com/YOUR_USERNAME/my-portfolio.git
+   ```
+
+3. **Убедитесь, что репозиторий существует на GitHub** и у вас есть к нему доступ
+
+4. **Попробуйте снова:**
+   ```powershell
+   git push -u origin main
+   ```
+
 ## 📝 Лицензия
 
 Этот проект создан для личного использования. Вы можете свободно использовать и модифицировать код.

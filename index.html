@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Портфолио веб-разработчика - создание сайтов и приложений">
+    <title>Главная - Мое Портфолио</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Строгие шрифты загружаются через CSS -->
+</head>
+<body>
+    <!-- Навигация -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <a href="index.html" class="logo">
+                    <span class="logo-text">Portfolio</span>
+                </a>
+                <button class="menu-toggle" id="menuToggle" aria-label="Меню">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="index.html" class="nav-link active">Главная</a></li>
+                    <li><a href="portfolio.html" class="nav-link">Портфолио</a></li>
+                    <li><a href="reviews.html" class="nav-link">Отзывы</a></li>
+                    <li><a href="contact.html" class="nav-link">Контакты</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero секция -->
+    <section class="hero">
+        <div class="hero-background">
+            <div class="gradient-orb orb-1"></div>
+            <div class="gradient-orb orb-2"></div>
+            <div class="gradient-orb orb-3"></div>
+        </div>
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text fade-in-up">
+                    <h1 class="hero-title" data-text="ПРИВЕТ, Я ВЕБ-РАЗРАБОТЧИК">
+                        Привет, я <span class="gradient-text">Веб-разработчик</span>
+                    </h1>
+                    <p class="hero-subtitle">
+                        Создаю современные сайты и приложения с красивым дизайном и отличной производительностью
+                    </p>
+                    <div class="hero-buttons">
+                        <a href="portfolio.html" class="btn btn-primary">Мои работы</a>
+                        <a href="contact.html" class="btn btn-secondary">Связаться</a>
+                    </div>
+                </div>
+                <div class="hero-image fade-in-right">
+                    <div class="floating-card">
+                        <div class="card-icon">&lt;/&gt;</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <div class="mouse"></div>
+        </div>
+    </section>
+
+    <!-- О себе -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">О себе</h2>
+                <p class="section-subtitle">Немного информации обо мне</p>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>
+                        Я специализируюсь на создании современных веб-приложений и сайтов. 
+                        Моя работа включает в себя разработку от концепции до реализации, 
+                        с фокусом на пользовательский опыт и производительность.
+                    </p>
+                    <p>
+                        Использую современные технологии и лучшие практики для создания 
+                        качественных продуктов, которые не только красиво выглядят, 
+                        но и отлично работают.
+                    </p>
+                    <div class="skills-grid">
+                        <div class="skill-item">
+                            <div class="skill-icon">UI/UX</div>
+                            <h3>Дизайн</h3>
+                            <p>Современный интерфейс</p>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-icon">PERF</div>
+                            <h3>Производительность</h3>
+                            <p>Быстрая загрузка</p>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-icon">RWD</div>
+                            <h3>Адаптивность</h3>
+                            <p>Работает везде</p>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-icon">SEC</div>
+                            <h3>Безопасность</h3>
+                            <p>Защищенный код</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Преимущества -->
+    <section class="features">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Почему выбирают меня</h2>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">01</div>
+                    <h3>Быстрая разработка</h3>
+                    <p>Эффективный процесс создания с соблюдением сроков</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">02</div>
+                    <h3>Современный дизайн</h3>
+                    <p>Актуальные тренды и уникальные решения</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">03</div>
+                    <h3>Фокус на результат</h3>
+                    <p>Каждый проект доводится до идеала</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">04</div>
+                    <h3>Постоянная связь</h3>
+                    <p>Всегда на связи и готов обсудить детали</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Статистика -->
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number" data-target="50">0</div>
+                    <div class="stat-label">Проектов</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" data-target="100">0</div>
+                    <div class="stat-label">Довольных клиентов</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" data-target="5">0</div>
+                    <div class="stat-label">Лет опыта</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" data-target="24">0</div>
+                    <div class="stat-label">Поддержка 24/7</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Портфолио</h3>
+                    <p>Создание современных веб-решений</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Навигация</h3>
+                    <ul>
+                        <li><a href="index.html">Главная</a></li>
+                        <li><a href="portfolio.html">Портфолио</a></li>
+                        <li><a href="reviews.html">Отзывы</a></li>
+                        <li><a href="contact.html">Контакты</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Контакты</h3>
+                    <p>Email: nazarchcherstvov@mail.ru</p>
+                    <p>Телефон: +7 (908) 736-82-20</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Портфолио. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

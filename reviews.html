@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Отзывы клиентов о моей работе">
+    <title>Отзывы - Мое Портфолио</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Строгие шрифты загружаются через CSS -->
+</head>
+<body>
+    <!-- Навигация -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <a href="index.html" class="logo">
+                    <span class="logo-text">Portfolio</span>
+                </a>
+                <button class="menu-toggle" id="menuToggle" aria-label="Меню">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="index.html" class="nav-link">Главная</a></li>
+                    <li><a href="portfolio.html" class="nav-link">Портфолио</a></li>
+                    <li><a href="reviews.html" class="nav-link active">Отзывы</a></li>
+                    <li><a href="contact.html" class="nav-link">Контакты</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Заголовок страницы -->
+    <section class="page-header">
+        <div class="container">
+            <h1 class="page-title" data-text="ОТЗЫВЫ КЛИЕНТОВ">Отзывы клиентов</h1>
+            <p class="page-subtitle">Что говорят о моей работе</p>
+        </div>
+    </section>
+
+    <!-- Статистика отзывов -->
+    <section class="reviews-stats">
+        <div class="container">
+            <div class="stats-cards">
+                <div class="stat-card">
+                    <div class="stat-icon">★</div>
+                    <div class="stat-value" id="avgRating">4.9</div>
+                    <div class="stat-label">Средняя оценка</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">//</div>
+                    <div class="stat-value" id="totalReviews">9</div>
+                    <div class="stat-label">Отзывов</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">%</div>
+                    <div class="stat-value" id="recommendPercent">100%</div>
+                    <div class="stat-label">Рекомендуют</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Отзывы -->
+    <section class="reviews-section">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: var(--spacing-md);">
+                <button class="btn btn-primary" id="addReviewBtn" style="font-size: 1rem; padding: 0.75rem 2rem;">
+                    Добавить отзыв
+                </button>
+            </div>
+            <div class="reviews-grid" id="reviewsContainer">
+                <!-- Отзывы загружаются динамически через JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Модальное окно для добавления отзыва -->
+    <div class="modal-overlay" id="reviewModal">
+        <div class="modal-content">
+            <button class="modal-close" id="closeModal" aria-label="Закрыть">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+            <h2 class="modal-title">Добавить отзыв</h2>
+            <form id="reviewForm" class="review-form">
+                <div class="form-group">
+                    <label for="reviewName" class="form-label">Ваше имя *</label>
+                    <input type="text" id="reviewName" name="name" class="form-input" required placeholder="Введите ваше имя">
+                </div>
+                <div class="form-group">
+                    <label for="reviewRole" class="form-label">Ваша должность</label>
+                    <input type="text" id="reviewRole" name="role" class="form-input" placeholder="Например: Директор компании">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Оценка *</label>
+                    <div class="rating-input" id="ratingInput">
+                        <button type="button" class="rating-star" data-rating="1" aria-label="1 звезда">★</button>
+                        <button type="button" class="rating-star" data-rating="2" aria-label="2 звезды">★</button>
+                        <button type="button" class="rating-star" data-rating="3" aria-label="3 звезды">★</button>
+                        <button type="button" class="rating-star" data-rating="4" aria-label="4 звезды">★</button>
+                        <button type="button" class="rating-star" data-rating="5" aria-label="5 звезд">★</button>
+                    </div>
+                    <input type="hidden" id="reviewRating" name="rating" required>
+                </div>
+                <div class="form-group">
+                    <label for="reviewText" class="form-label">Текст отзыва *</label>
+                    <textarea id="reviewText" name="text" class="form-textarea" required rows="5" placeholder="Напишите ваш отзыв..."></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelReviewBtn">Отмена</button>
+                    <button type="submit" class="btn btn-primary">Отправить отзыв</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Футер -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Портфолио</h3>
+                    <p>Создание современных веб-решений</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Навигация</h3>
+                    <ul>
+                        <li><a href="index.html">Главная</a></li>
+                        <li><a href="portfolio.html">Портфолио</a></li>
+                        <li><a href="reviews.html">Отзывы</a></li>
+                        <li><a href="contact.html">Контакты</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Контакты</h3>
+                    <p>Email: nazarchcherstvov@mail.ru</p>
+                    <p>Телефон: +7 (908) 736-82-20</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Портфолио. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/reviews.js"></script>
+</body>
+</html>
+

@@ -5,7 +5,7 @@ $projectPath = "C:\Users\nazar\OneDrive\Рабочий стол\мой сайт 
 Write-Host "Changing to project directory..." -ForegroundColor Yellow
 Set-Location $projectPath
 
-$token = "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"
+$token = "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"
 $repoUrl = "https://github.com/nazar2210/my-portfolio.git"
 $repoUrlWithToken = "https://$token@github.com/nazar2210/my-portfolio.git"
 

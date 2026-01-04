@@ -1,12 +1,12 @@
 # Автоматическая настройка Git и отправка на GitHub
-# Использование токена: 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
+# Использование токена: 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
 
 $ErrorActionPreference = "Stop"
 
 Write-Host "=== Настройка Git и отправка на GitHub ===" -ForegroundColor Green
 
 # Токен GitHub
-$token = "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"
+$token = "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"
 $repoUrl = "https://github.com/nazar2210/my-portfolio.git"
 $repoUrlWithToken = "https://$token@github.com/nazar2210/my-portfolio.git"
 

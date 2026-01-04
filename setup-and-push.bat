@@ -5,7 +5,7 @@ cd /d "%~dp0"
 echo === Настройка Git и отправка на GitHub ===
 echo.
 
-set TOKEN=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
+set TOKEN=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
 set REPO_URL=https://github.com/nazar2210/my-portfolio.git
 set REPO_URL_WITH_TOKEN=https://%TOKEN%@github.com/nazar2210/my-portfolio.git
 

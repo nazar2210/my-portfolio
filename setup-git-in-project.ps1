@@ -47,17 +47,19 @@ Write-Host "Отправка на GitHub..." -ForegroundColor Yellow
 git push --set-upstream origin main 2>&1 | Out-Null
 
 if ($LASTEXITCODE -eq 0) {
-    Write-Host "`n✅ УСПЕХ! Изменения отправлены на GitHub!" -ForegroundColor Green
+    Write-Host ""
+    Write-Host "УСПЕХ! Изменения отправлены на GitHub!" -ForegroundColor Green
     Write-Host "Репозиторий: $repoUrl" -ForegroundColor Cyan
     
     # Удаляем токен из URL для безопасности
     git remote set-url origin $repoUrl
     Write-Host "Токен удален из настроек для безопасности" -ForegroundColor Green
 } else {
-    Write-Host "`n❌ ОШИБКА при отправке." -ForegroundColor Red
+    Write-Host ""
+    Write-Host "ОШИБКА при отправке." -ForegroundColor Red
     Write-Host "Проверьте:" -ForegroundColor Yellow
     Write-Host "- Репозиторий существует на GitHub: $repoUrl" -ForegroundColor Gray
-    Write-Host "- Токен имеет права доступа (repo)" -ForegroundColor Gray
+    Write-Host "- Токен имеет права доступа repo" -ForegroundColor Gray
     
     # Удаляем токен из URL для безопасности
     git remote set-url origin $repoUrl

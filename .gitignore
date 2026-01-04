@@ -24,7 +24,9 @@ Thumbs.db
 .env
 .env.local
 .env.token
+.env.token.txt
 *.token
+*.token.txt
 
 # Git скрипты с токенами (локальные версии)
 push-now.bat

@@ -2,67 +2,78 @@
 chcp 65001 >nul
 cd /d "%~dp0"
 
-echo === Настройка Git и отправка на GitHub ===
-echo.
-
-set TOKEN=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
-set REPO_URL=https://github.com/nazar2210/my-portfolio.git
-set REPO_URL_WITH_TOKEN=https://%TOKEN%@github.com/nazar2210/my-portfolio.git
-
-if not exist index.html (
-    echo ОШИБКА: index.html не найден!
+if not exist .env.token (
+    echo ERROR: .env.token file not found!
+    echo.
+    echo Create .env.token file with your GitHub token:
+    echo   ghp_your_token_here
+    echo.
     pause
     exit /b 1
 )
 
-echo 1. Проверка Git репозитория...
+for /f "delims=" %%a in (.env.token) do set TOKEN=%%a
+
+set REPO_URL=https://github.com/nazar2210/my-portfolio.git
+set REPO_URL_WITH_TOKEN=https://%TOKEN%@github.com/nazar2210/my-portfolio.git
+
+echo === Git Setup and Push to GitHub ===
+echo.
+
+if not exist index.html (
+    echo ERROR: index.html not found!
+    pause
+    exit /b 1
+)
+
+echo 1. Checking Git repository...
 if not exist .git (
-    echo Инициализация Git репозитория...
+    echo Initializing Git repository...
     git init
     git branch -M main
 ) else (
-    echo Git репозиторий уже существует
+    echo Git repository already exists
 )
 
 echo.
-echo 2. Настройка remote...
+echo 2. Setting up remote...
 git remote remove origin 2>nul
 git remote add origin %REPO_URL_WITH_TOKEN%
-echo Remote настроен с токеном
+echo Remote configured with token
 
 echo.
-echo 3. Добавление всех файлов...
+echo 3. Adding all files...
 git add .
 
 echo.
-echo 4. Создание коммита...
+echo 4. Creating commit...
 git commit -m "Update: Portfolio website" 2>nul
 if errorlevel 1 (
-    echo Нет изменений для коммита (возможно, все уже закоммичено)
+    echo No changes to commit (maybe already committed)
 ) else (
-    echo Коммит создан успешно
+    echo Commit created successfully
 )
 
 echo.
-echo 5. Отправка на GitHub...
+echo 5. Pushing to GitHub...
 git push --set-upstream origin main
 
 if errorlevel 1 (
     echo.
-    echo ОШИБКА при отправке на GitHub
-    echo Проверьте:
-    echo - Репозиторий существует на GitHub: %REPO_URL%
-    echo - Токен имеет права доступа (repo)
+    echo ERROR: Push failed to GitHub
+    echo Check:
+    echo - Repository exists on GitHub: %REPO_URL%
+    echo - Token has repo access permissions
 ) else (
     echo.
-    echo УСПЕХ! Изменения отправлены на GitHub!
-    echo Репозиторий: %REPO_URL%
+    echo SUCCESS! Changes pushed to GitHub!
+    echo Repository: %REPO_URL%
     
-    rem Удаляем токен из URL для безопасности
+    rem Remove token from URL for security
     git remote set-url origin %REPO_URL%
-    echo Токен удален из настроек для безопасности
+    echo Token removed from config for security
 )
 
 echo.
-echo === Готово ===
+echo === Done ===
 pause

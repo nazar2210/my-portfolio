@@ -23,6 +23,17 @@ Thumbs.db
 # Окружение
 .env
 .env.local
+.env.token
+*.token
+
+# Git скрипты с токенами (локальные версии)
+push-now.bat
+push-now.ps1
+setup-and-push.bat
+setup-and-push.ps1
+setup-git-in-project.ps1
+setup-git-en.ps1
+quick-push.ps1
 
 # Системные файлы
 .DS_Store

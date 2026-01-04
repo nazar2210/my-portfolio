@@ -1,4 +1,11 @@
-$token = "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"
+# Read token from .env.token file
+if (-not (Test-Path ".env.token")) {
+    Write-Host "ERROR: .env.token file not found!" -ForegroundColor Red
+    Write-Host "Create .env.token file with your GitHub token" -ForegroundColor Yellow
+    exit 1
+}
+
+$token = Get-Content ".env.token" -Raw | ForEach-Object { $_.Trim() }
 $repoUrl = "https://github.com/nazar2210/my-portfolio.git"
 $repoUrlWithToken = "https://$token@github.com/nazar2210/my-portfolio.git"
 

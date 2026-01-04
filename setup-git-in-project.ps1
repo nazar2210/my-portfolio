@@ -1,66 +1,72 @@
-# Настройка Git в правильной папке проекта
+# Git setup script (reads token from .env.token)
 
 $projectPath = "C:\Users\nazar\OneDrive\Рабочий стол\мой сайт визитка"
 
-Write-Host "Переход в папку проекта..." -ForegroundColor Yellow
+Write-Host "Changing to project directory..." -ForegroundColor Yellow
 Set-Location $projectPath
 
-$token = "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"
+if (-not (Test-Path ".env.token")) {
+    Write-Host "ERROR: .env.token file not found!" -ForegroundColor Red
+    Write-Host "Create .env.token file with your GitHub token" -ForegroundColor Yellow
+    exit 1
+}
+
+$token = Get-Content ".env.token" -Raw | ForEach-Object { $_.Trim() }
 $repoUrl = "https://github.com/nazar2210/my-portfolio.git"
 $repoUrlWithToken = "https://$token@github.com/nazar2210/my-portfolio.git"
 
-Write-Host "Проверка Git..." -ForegroundColor Yellow
+Write-Host "Checking Git..." -ForegroundColor Yellow
 if (-not (Test-Path ".git")) {
-    Write-Host "Инициализация Git репозитория..." -ForegroundColor Yellow
+    Write-Host "Initializing Git repository..." -ForegroundColor Yellow
     git init
     git branch -M main
-    Write-Host "Git репозиторий инициализирован" -ForegroundColor Green
+    Write-Host "Git repository initialized" -ForegroundColor Green
 } else {
-    Write-Host "Git репозиторий уже существует" -ForegroundColor Green
+    Write-Host "Git repository already exists" -ForegroundColor Green
 }
 
-Write-Host "Проверка remote..." -ForegroundColor Yellow
+Write-Host "Checking remote..." -ForegroundColor Yellow
 $remote = git remote -v 2>$null
 if ([string]::IsNullOrEmpty($remote)) {
-    Write-Host "Добавление remote..." -ForegroundColor Yellow
+    Write-Host "Adding remote..." -ForegroundColor Yellow
     git remote add origin $repoUrlWithToken
-    Write-Host "Remote добавлен с токеном" -ForegroundColor Green
+    Write-Host "Remote added with token" -ForegroundColor Green
 } else {
-    Write-Host "Remote уже настроен. Обновляем с токеном..." -ForegroundColor Yellow
+    Write-Host "Remote already configured. Updating with token..." -ForegroundColor Yellow
     git remote set-url origin $repoUrlWithToken
-    Write-Host "Remote обновлен с токеном" -ForegroundColor Green
+    Write-Host "Remote updated with token" -ForegroundColor Green
 }
 
-Write-Host "Добавление всех файлов проекта..." -ForegroundColor Yellow
+Write-Host "Adding all project files..." -ForegroundColor Yellow
 git add .
 
-Write-Host "Создание коммита..." -ForegroundColor Yellow
+Write-Host "Creating commit..." -ForegroundColor Yellow
 git commit -m "Update: Portfolio website" 2>&1 | Out-Null
 
 if ($LASTEXITCODE -eq 0) {
-    Write-Host "Коммит создан успешно" -ForegroundColor Green
+    Write-Host "Commit created successfully" -ForegroundColor Green
 } else {
-    Write-Host "Нет изменений для коммита (возможно, все уже закоммичено)" -ForegroundColor Yellow
+    Write-Host "No changes to commit (maybe already committed)" -ForegroundColor Yellow
 }
 
-Write-Host "Отправка на GitHub..." -ForegroundColor Yellow
+Write-Host "Pushing to GitHub..." -ForegroundColor Yellow
 git push --set-upstream origin main 2>&1 | Out-Null
 
 if ($LASTEXITCODE -eq 0) {
     Write-Host ""
-    Write-Host "УСПЕХ! Изменения отправлены на GitHub!" -ForegroundColor Green
-    Write-Host "Репозиторий: $repoUrl" -ForegroundColor Cyan
+    Write-Host "SUCCESS! Changes pushed to GitHub!" -ForegroundColor Green
+    Write-Host "Repository: $repoUrl" -ForegroundColor Cyan
     
-    # Удаляем токен из URL для безопасности
+    # Remove token from URL for security
     git remote set-url origin $repoUrl
-    Write-Host "Токен удален из настроек для безопасности" -ForegroundColor Green
+    Write-Host "Token removed from config for security" -ForegroundColor Green
 } else {
     Write-Host ""
-    Write-Host "ОШИБКА при отправке." -ForegroundColor Red
-    Write-Host "Проверьте:" -ForegroundColor Yellow
-    Write-Host "- Репозиторий существует на GitHub: $repoUrl" -ForegroundColor Gray
-    Write-Host "- Токен имеет права доступа repo" -ForegroundColor Gray
+    Write-Host "ERROR: Push failed." -ForegroundColor Red
+    Write-Host "Check:" -ForegroundColor Yellow
+    Write-Host "- Repository exists on GitHub: $repoUrl" -ForegroundColor Gray
+    Write-Host "- Token has repo access permissions" -ForegroundColor Gray
     
-    # Удаляем токен из URL для безопасности
+    # Remove token from URL for security
     git remote set-url origin $repoUrl
 }

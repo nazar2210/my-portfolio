@@ -1,11 +1,17 @@
-# Git setup and push script
+# Git setup and push script (reads token from .env.token)
 
 $projectPath = "C:\Users\nazar\OneDrive\Рабочий стол\мой сайт визитка"
 
 Write-Host "Changing to project directory..." -ForegroundColor Yellow
 Set-Location $projectPath
 
-$token = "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"
+if (-not (Test-Path ".env.token")) {
+    Write-Host "ERROR: .env.token file not found!" -ForegroundColor Red
+    Write-Host "Create .env.token file with your GitHub token" -ForegroundColor Yellow
+    exit 1
+}
+
+$token = Get-Content ".env.token" -Raw | ForEach-Object { $_.Trim() }
 $repoUrl = "https://github.com/nazar2210/my-portfolio.git"
 $repoUrlWithToken = "https://$token@github.com/nazar2210/my-portfolio.git"
 

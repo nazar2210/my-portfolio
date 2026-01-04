@@ -2,7 +2,18 @@
 chcp 65001 >nul
 cd /d "%~dp0"
 
-set TOKEN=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
+if not exist .env.token (
+    echo ERROR: .env.token file not found!
+    echo.
+    echo Create .env.token file with your GitHub token:
+    echo   ghp_your_token_here
+    echo.
+    pause
+    exit /b 1
+)
+
+for /f "delims=" %%a in (.env.token) do set TOKEN=%%a
+
 set REPO_URL=https://github.com/nazar2210/my-portfolio.git
 set REPO_URL_WITH_TOKEN=https://%TOKEN%@github.com/nazar2210/my-portfolio.git
 
